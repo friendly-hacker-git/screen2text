@@ -1,0 +1,56 @@
+.TH SCREEN2TEXT 1 "2026-12-31" "screen2text 0.1.0" "User Commands"
+.SH NAME
+screen2text \- the screen reader for AI agents
+.SH SYNOPSIS
+.B screen2text
+.RI [ image | \-\-capture | \-\-qmp\fR:\fIHOST:PORT\fR ]
+.RI [ \-\-mode
+.IR layout | elements | grid | ocr | describe | json ]
+.SH DESCRIPTION
+Converts what a screen SHOWS into plain text that language models can
+READ. Built for AI agents without vision: every UI element is reported
+with click-ready center coordinates. Input: any image file (PNG, JPEG,
+BMP, PPM \- including QEMU screendumps), the current screen, or a live
+QEMU screendump via QMP (WinBoat / dockur / plain QEMU).
+.SH MODES
+.IP layout
+text in reading order + UI elements with coordinates (default)
+.IP elements
+only the UI elements (buttons, checkboxes, bars, panels)
+.IP grid
+ASCII raster image of the screen structure
+.IP ocr
+raw OCR text only
+.IP describe
+one-sentence plain-language summary
+.IP json
+everything as machine-readable JSON
+.SH OPTIONS
+.TP
+.BI \-\-qmp " HOST:PORT"
+take a pixel-perfect QEMU screendump via QMP. With containerized QEMU
+(dockur/WinBoat) pass \-\-ppm\-guest for the path QEMU writes to (e.g.
+/storage/dump.ppm) and \-\-ppm for the same file from your view (the
+bind mount).
+.TP
+.B \-\-capture
+grab the current screen with the platform helper (grim, gnome-screenshot,
+spectacle, scrot, import, screencapture, PowerShell).
+.TP
+.BI \-\-width " N"
+grid width in characters (default 100).
+.TP
+.B \-\-selftest
+run the deterministic self-test (no tesseract needed).
+.SH REQUIREMENTS
+Python 3.8+, Pillow (python3\-pil). Optional: tesseract\-ocr for text
+recognition (without it Screen2Text still delivers grid, colors and UI
+elements).
+.SH EXAMPLES
+.nf
+screen2text screenshot.png
+screen2text --capture --mode grid --width 110
+screen2text --qmp 127.0.0.1:7149 --ppm-guest /storage/d.ppm --ppm /home/me/winboat/d.ppm
+.fi
+.SH EXIT STATUS
+0 success, 1 usage error, 2 input/capture error, 3 image parse error

@@ -1,0 +1,7 @@
+NOTES.md
+Commit-Infos/
+__pycache__/
+*.pyc
+packages/
+packaging/certs/
+.DS_Store

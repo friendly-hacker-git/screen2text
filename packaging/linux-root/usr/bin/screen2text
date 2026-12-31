@@ -1,0 +1,4 @@
+#!/bin/sh
+# Made with Open Code (AI) for the world
+# Screen2Text launcher (Linux packages)
+exec python3 /usr/lib/screen2text/screen2text.py "$@"

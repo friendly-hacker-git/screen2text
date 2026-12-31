@@ -1,0 +1,86 @@
+{
+  "name": "screen2text",
+  "app": "Screen2Text",
+  "version": "0.1.0",
+  "release": 1,
+  "summary": "The screen reader for AI agents - screens become text",
+  "description": [
+    "Converts what a screen shows into plain text that language models can read.",
+    "Built for AI agents without vision: OCR in reading order, UI elements",
+    "(buttons, checkboxes, bars, panels) with click-ready center coordinates,",
+    "an ASCII raster grid mode, dominant colors, theme detection and a",
+    "plain-language describe mode.",
+    "Inputs: any image file (PNG/JPEG/BMP/PPM incl. QEMU screendumps), the",
+    "current screen via platform helpers, or a live QEMU screendump via QMP",
+    "(WinBoat / dockur / plain QEMU). Deterministic self-test included.",
+    "Python 3.8+, Pillow required; tesseract-ocr optional for word-perfect text.",
+    "Single file, no network, no configuration, agent-optimized --help."
+  ],
+  "homepage": "https://github.com/friendly-hacker-git/screen2text",
+  "license": "CC0-1.0",
+  "maintainer": "Open Code (AI) with @FriendlyHacker <noreply@localhost>",
+  "depends": {
+    "deb": [
+      "python3",
+      "python3-pil"
+    ],
+    "rpm": [
+      "python3",
+      "python3-pillow"
+    ],
+    "arch": [
+      "python",
+      "python-pillow"
+    ]
+  },
+  "targets": [
+    "deb",
+    "rpm",
+    "arch",
+    "exe"
+  ],
+  "deb_arches": [
+    "all"
+  ],
+  "outputs": {
+    "deb_debian": "Screen2Text_Debian.deb",
+    "deb_ubuntu": "Screen2Text_Ubuntu.deb",
+    "rpm": "Screen2Text_Fedora.rpm",
+    "arch": "Screen2Text_Arch.pkg.tar.zst",
+    "exe_app": "screen2text.exe",
+    "exe_setup": "Screen2Text_Install.exe",
+    "exe_uninstall": "Screen2Text_Uninstall.exe"
+  },
+  "linux_root": "packaging/linux-root",
+  "linux_files": [
+    {
+      "src": "screen2text.py",
+      "dest": "usr/lib/screen2text/screen2text.py",
+      "mode": "644"
+    }
+  ],
+  "linux_modes": [
+    {
+      "path": "usr/bin/screen2text",
+      "mode": "755"
+    }
+  ],
+  "remove": [
+    "usr/lib/screen2text/__pycache__"
+  ],
+  "windows": {
+    "source": "windows/app",
+    "entry": "screen2text.py",
+    "setup_source": "windows/setup",
+    "setup_entry": "setup.ps1",
+    "uninstall_source": "windows/setup",
+    "uninstall_entry": "uninstall.ps1",
+    "embed_uninstall_exe": true
+  },
+  "signing": {
+    "cert": "packaging/certs/screen2text.crt",
+    "key": "packaging/certs/screen2text.key",
+    "name": "Screen2Text",
+    "url": "https://opencode.ai"
+  }
+}

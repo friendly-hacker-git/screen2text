@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Made with Open Code (AI) for the world -->
+<!-- Standalone preview: Screen2Text - shows the tool's terminal output -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Screen2Text - Preview</title>
+<style>
+  body { background:#14171a; color:#d4d4d4; font-family:'Segoe UI',Arial,sans-serif; margin:0; padding:24px; }
+  h1 { font-size:20px; margin-bottom:2px; }
+  .note { color:#888; font-size:12px; margin-bottom:20px; }
+  .card { max-width:900px; margin:0 auto 28px; background:#0c0f12; border:1px solid #2a2f34; border-radius:8px; overflow:hidden; }
+  .cap { padding:10px 14px; background:#161b1f; border-bottom:1px solid #2a2f34; font-size:13px; color:#9fb0ba; }
+  pre { margin:0; padding:16px; font-family:'Cascadia Mono',Consolas,monospace; font-size:12.5px; line-height:1.45;
+        overflow-x:auto; color:#cfe3ee; }
+  .c1 { color:#7fd18c; } .c2 { color:#6fb3d9; } .c3 { color:#d9b36f; } .c4 { color:#888; }
+</style>
+</head>
+<body>
+<h1>Screen2Text &ndash; UI preview (terminal output)</h1>
+<p class="note">Standalone preview. Screen2Text is a command line tool; these are examples of its text output on real screens.</p>
+
+<div class="card">
+  <div class="cap">screen2text dialog.ppm &nbsp;&mdash;&nbsp; layout mode: OCR + UI elements with click coordinates</div>
+  <pre>== Screen2Text v0.1.0  1280x720  theme=dark  ocr=yes ==
+colors: <span class="c4">#0c0c0c 49%, #c3d4e0 34%, #5f7588 4%</span>
+
+-- text (reading order) --
+[T000] y= 364..381  x= 532..771  Windows Store App Starter entfernen?
+[T001] y= 382..392  x= 574..797  Die gebauten Starter-EXEs bleiben erhalten.
+
+-- UI elements (center = click coordinates) --
+<span class="c3">[E16] BUTTON   click=(692,439)  bbox=[x 655..730  y 428..450]</span>
+<span class="c3">[E17] BUTTON   click=(776,439)  bbox=[x 739..813  y 428..450]</span></pre>
+</div>
+
+<div class="card">
+  <div class="cap">screen2text --capture --mode grid --width 90 &nbsp;&mdash;&nbsp; ASCII raster: the structure at a glance</div>
+  <pre>
+:=-=+*#%@@%#*+=-:.
+:+#%%%%%%%%%%%%%%%%%%%%#*-     <span class="c2">.:+#%%%%%%%%%%%%#+-:</span>
+-#@%%%%%%%%%%%%%%%%%%%%%%@*.    <span class="c2">.+%%%%%%%%%%%%%%%%%#+-</span>
+:*@%%%%%%%%%%%%%%%%%%%%%%@=    <span class="c2">.=%%%%%%%%%%%%%%%%%%%+</span>
+:-----------------------:.     <span class="c2">:-------------------:</span>
+        .:=+*###*+=:.                 <span class="c4">(light panel over dark desktop)</span>
+:*#%%%%%%%%%%%%%#*=:.
+-#@%%%%%%%%%%%%%%%%%%%%#=:.          <span class="c2">=+#%%%%%%#+:</span>
+:*@%%%%%%%%%%%%%%%%%%%%%%@*-.        <span class="c2">=%%%%%%%%%%%%+</span>
+:-------------------------:.        <span class="c2">:-----------:</span></pre>
+</div>
+
+<div class="card">
+  <div class="cap">screen2text --selftest &nbsp;&mdash;&nbsp; deterministic verification (no tesseract needed)</div>
+  <pre><span class="c1">SELFTEST: PASS</span>
+[E00] PANEL    click=(210,200) bbox=[x 50..371  y 150..251]
+[E01] BUTTON   click=(125,70)  bbox=[x 50..201  y 50..91]
+[E02] BUTTON   click=(295,70)  bbox=[x 220..371  y 50..91] <span class="c1">FOCUSED</span>
+Screen 400x300, light theme. Dominant colors: #f0f0f0 (57%), #ffffff (25%).
+Detected: 2 button-like, 0 bar, 1 panel elements.</pre>
+</div>
+
+<div class="card">
+  <div class="cap">screen2text --qmp 127.0.0.1:47290 --ppm-guest /storage/d.ppm --ppm /home/me/winboat/d.ppm &nbsp;&mdash;&nbsp; live QEMU/WinBoat capture</div>
+  <pre>== Screen2Text v0.1.0  1280x720  theme=dark  ocr=yes ==
+-- text (reading order) --
+[T004] y= 169..193  x= 166..410  Administrator: Windows PowerShell
+[T006] y= 364..381  x= 532..771  App Starter entfernen?
+-- UI elements --
+[E05] PANEL    click=(669,384) bbox=[x 510..828  y 309..460] text="App Starter entfernen? ..."
+<span class="c3">[E16] BUTTON   click=(692,439)  bbox=[x 655..730  y 428..450]</span>
+<span class="c3">[E17] BUTTON   click=(776,439)  bbox=[x 739..813  y 428..450]</span>
+<span class="c4">...the agent knows exactly where to click, without eyes.</span></pre>
+</div>
+
+</body>
+</html>
