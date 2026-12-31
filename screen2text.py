@@ -107,11 +107,12 @@ def qmp_screendump(host, port, outdir, guest_path=None, read_path=None):
     if not r or "error" in r:
         sys.stderr.write("QMP screendump failed: %s\n" % (r or "no answer"))
         sys.exit(2)
-    # wait for the file to appear (QEMU writes asynchronously)
-    for _ in range(50):
+    # wait for the file to appear (QEMU writes asynchronously; a busy
+    # machine can take a while - poll up to 30 s)
+    for _ in range(150):
         if os.path.isfile(rpath) and os.path.getsize(rpath) > 100:
             return rpath
-        time.sleep(0.1)
+        time.sleep(0.2)
     sys.stderr.write("screendump file never appeared\n")
     sys.exit(2)
 
